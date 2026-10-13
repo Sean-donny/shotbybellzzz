@@ -32,20 +32,35 @@ const FONTS: Record<string, string> = {
 };
 const fontFor = (name?: string) => FONTS[name ?? ''] ?? '';
 
-const ChevronIcon = ({ direction }: { direction: 'left' | 'right' }) => (
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    className="size-1/2"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={3}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d={direction === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
-  </svg>
-);
+const FastForwardRewindIcon = ({ direction }: { direction: 'rw' | 'ff' }) => {
+  // Optical offset shifts the icon slightly to counteract visual weight imbalance inside a circle
+  const opticalOffset =
+    direction === 'rw' ? 'translate-x-[4px]' : '-translate-x-[3px]';
+
+  return (
+    <svg
+      viewBox="0 0 20.465 20.465"
+      xmlSpace="preserve"
+      aria-hidden="true"
+      className={`size-1/2 ${opticalOffset}`}
+      fill="currentColor"
+    >
+      {direction === 'rw' ? (
+        // Rewind points left (original SVG orientation)
+        <g>
+          <path d="M9.112,1.372c0.139-0.069,0.303-0.049,0.424,0.045l10.776,8.501c0.094,0.076,0.153,0.191,0.153,0.312 s-0.06,0.24-0.153,0.314L9.536,19.047c-0.071,0.056-0.163,0.088-0.248,0.088l-0.176-0.042c-0.138-0.064-0.226-0.204-0.226-0.359 V1.732C8.887,1.58,8.975,1.437,9.112,1.372z" />
+          <path d="M0.225,1.372C0.364,1.303,0.529,1.323,0.65,1.417l10.776,8.501c0.093,0.076,0.152,0.191,0.152,0.312 s-0.06,0.24-0.152,0.314L0.649,19.047c-0.073,0.056-0.163,0.088-0.249,0.088l-0.176-0.042C0.088,19.028,0,18.889,0,18.733V1.732 C0,1.58,0.088,1.437,0.225,1.372z" />
+        </g>
+      ) : (
+        // Fast-Forward points right (mirrored horizontally)
+        <g transform="translate(20.465, 0) scale(-1, 1)">
+          <path d="M9.112,1.372c0.139-0.069,0.303-0.049,0.424,0.045l10.776,8.501c0.094,0.076,0.153,0.191,0.153,0.312 s-0.06,0.24-0.153,0.314L9.536,19.047c-0.071,0.056-0.163,0.088-0.248,0.088l-0.176-0.042c-0.138-0.064-0.226-0.204-0.226-0.359 V1.732C8.887,1.58,8.975,1.437,9.112,1.372z" />
+          <path d="M0.225,1.372C0.364,1.303,0.529,1.323,0.65,1.417l10.776,8.501c0.093,0.076,0.152,0.191,0.152,0.312 s-0.06,0.24-0.152,0.314L0.649,19.047c-0.073,0.056-0.163,0.088-0.249,0.088l-0.176-0.042C0.088,19.028,0,18.889,0,18.733V1.732 C0,1.58,0.088,1.437,0.225,1.372z" />
+        </g>
+      )}
+    </svg>
+  );
+};
 
 /* -------------------------------------------------------------------------- */
 /*  Component                                                                  */
@@ -127,7 +142,7 @@ const Projects = () => {
 
             <div className="flex items-center justify-between gap-4">
               {/* Nav buttons */}
-              <div className="flex gap-3">
+              <div className="flex gap-4">
                 <button
                   type="button"
                   aria-label="Previous project"
@@ -138,7 +153,7 @@ const Projects = () => {
                     color: s.navButtonStrokeColor,
                   }}
                 >
-                  <ChevronIcon direction="left" />
+                  <FastForwardRewindIcon direction="ff" />
                 </button>
                 <button
                   type="button"
@@ -150,7 +165,7 @@ const Projects = () => {
                     color: s.navButtonStrokeColor,
                   }}
                 >
-                  <ChevronIcon direction="right" />
+                  <FastForwardRewindIcon direction="rw" />
                 </button>
               </div>
 
