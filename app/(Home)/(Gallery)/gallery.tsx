@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import InstantFilm, { CustomAspectRatio } from '@/app/components/InstantFilm';
+import InstantFilm, { CustomAspectRatio } from '@/app/components/instantFilm';
 import { GalleryInstantPhotoDetail, gallerySectionImageData } from './data';
 
 // const temp = {

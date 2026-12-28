@@ -7,8 +7,8 @@ import {
   LINE_Seed_JP,
 } from 'next/font/google';
 import './globals.css';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import Navbar from './components/navbar';
+import Footer from './components/footer';
 
 const climateCrisis = Climate_Crisis({
   variable: '--font-climate-crisis',

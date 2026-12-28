@@ -11,7 +11,7 @@ import {
   useTypingLoop,
 } from '@/app/Hooks/useTypingLoop';
 
-import TypingText from '@/app/components/TypingText';
+import TypingText from '@/app/components/typingText';
 
 /**
  * Created once at module level so it isn't re-created on every render.

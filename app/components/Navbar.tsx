@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import footerImage from '../favicon.ico';
-import MenuOverlay from './MenuOverlay';
+import MenuOverlay from './menuOverlay';
 import { useState } from 'react';
 
 const Navbar = () => {
